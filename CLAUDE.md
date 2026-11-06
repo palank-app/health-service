@@ -14,6 +14,20 @@
 >   `siège`, `personne morale`, `représentant`, `procédures collectives`,
 >   `loi Hoguet`.
 >
+> **French administrative units are NEVER translated. No exception.**
+> `commune`, `département` and `arrondissement` keep their French name in
+> every identifier, value, JSON key, file name and comment.
+>
+> - An identifier drops the accent: `departement`, `departementCode`,
+>   `departementOfCode`. A comment keeps it: "the département number".
+> - Never write `municipality`, `department` or `district` in code or in a
+>   comment. English `department` names a company or government service.
+> - The platform says `departement` everywhere. Palankir serves
+>   `/api/v1/departement/{code}`, the type `Departement` and the tile layer
+>   `departements`. One word keeps one meaning across every repo.
+> - A translation pass that renames them is a bug. Revert it.
+> - Only English copy written for English readers may say "department".
+>
 > A French word is not a domain term just because the feature is French.
 > `veille` became `watch`, because English has the word.
 >
