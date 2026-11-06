@@ -14,17 +14,20 @@
 >   `siège`, `personne morale`, `représentant`, `procédures collectives`,
 >   `loi Hoguet`.
 >
-> **French administrative units are NEVER translated. No exception.**
-> `commune`, `département` and `arrondissement` keep their French name in
-> every identifier, value, JSON key, file name and comment.
+> **French administrative and cadastral units are NEVER translated. No
+> exception.** `commune`, `département`, `arrondissement` and `parcelle` keep
+> their French name in every identifier, value, JSON key, file name and
+> comment.
 >
 > - An identifier drops the accent: `departement`, `departementCode`,
 >   `departementOfCode`. A comment keeps it: "the département number".
-> - Never write `municipality`, `department` or `district` in code or in a
->   comment. English `department` names a company or government service.
-> - The platform says `departement` everywhere. Palankir serves
->   `/api/v1/departement/{code}`, the type `Departement` and the tile layer
->   `departements`. One word keeps one meaning across every repo.
+> - Never write `municipality`, `department`, `district` or `parcel` in code
+>   or in a comment. English `department` names a company or government
+>   service.
+> - The platform says these words everywhere. Palankir serves
+>   `/api/v1/departement/{code}` and `/api/v1/parcelle/{id}`, the types
+>   `Departement` and `ParcelleId`, and the tile layers `departements` and
+>   `parcelles`. One word keeps one meaning across every repo.
 > - A translation pass that renames them is a bug. Revert it.
 > - Only English copy written for English readers may say "department".
 >
