@@ -9,10 +9,10 @@ prober and the store are one Worker with two D1 bindings.
 
 ## Two databases
 
-| Binding | Holds |
-|---|---|
-| `CONFIG` | `targets`: what to watch |
-| `DB` | `checks`: what watching produced |
+| Binding  | Holds                            |
+| -------- | -------------------------------- |
+| `CONFIG` | `targets`: what to watch         |
+| `DB`     | `checks`: what watching produced |
 
 The target list is read, never written: a target dropped from the
 configuration stops being probed and keeps its history. Apply
