@@ -6,6 +6,8 @@ prober and the store are one Worker with two D1 bindings.
 
 - `GET /` — the page
 - `GET /api/status` — the same summary as JSON
+- `GET /api/v1/health` — the health payload of every Palank service, with
+  both D1 databases; 503 when one does not answer
 
 ## Two databases
 
@@ -43,14 +45,15 @@ Nothing is probed until a sweep fires; `/__scheduled` fires one.
 Cloudflare Workers Builds deploys each push on `main`. The settings are in
 the Cloudflare dashboard, under the Worker, Settings > Builds:
 
-| Setting        | Value                 |
-| -------------- | --------------------- |
-| Build command  | `sh scripts/build.sh` |
-| Deploy command | `npx wrangler deploy` |
-| Other branches | Builds off.           |
+| Setting        | Value                                                      |
+| -------------- | ---------------------------------------------------------- |
+| Build command  | `sh scripts/build.sh`                                      |
+| Deploy command | `npx wrangler deploy --var GIT_SHA:$WORKERS_CI_COMMIT_SHA` |
+| Other branches | Builds off.                                                |
 
 The build image has no Rust. `scripts/build.sh` installs the toolchain of
-`rust-toolchain.toml` and `worker-build`, then builds the Worker.
+`rust-toolchain.toml` and `worker-build`, then builds the Worker. `GIT_SHA`
+gives `/api/v1/health` its `commit`; a deploy without it reports `dev`.
 
 A deploy does not apply the migrations. Apply a pending one before the push:
 

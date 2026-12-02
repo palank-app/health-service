@@ -143,6 +143,16 @@ where
     async move { rx.await.map_err(|_| anyhow::anyhow!("bridge closed"))? }
 }
 
+/// Fails when either database does not answer a trivial query.
+pub fn ping() -> impl std::future::Future<Output = Result<(), Error>> + Send {
+    bridge(async move {
+        for database in [history(), config()] {
+            database.prepare("select 1").run().await.map_err(err)?;
+        }
+        Ok(())
+    })
+}
+
 /// Everything the configuration database says to watch, in display order.
 pub fn targets() -> impl std::future::Future<Output = Result<Vec<Target>, Error>> + Send {
     bridge(async move {

@@ -4,6 +4,7 @@
 pub mod alert;
 pub mod app;
 pub mod db;
+pub mod health;
 pub mod probe;
 
 use http_body_util::BodyExt;
@@ -22,6 +23,7 @@ const KEEP_DAYS: i64 = 30;
 async fn fetch(req: Request, env: Env, _ctx: Context) -> Result<Response> {
     console_error_panic_hook::set_once();
     db::install(&env).map_err(|e| Error::RustError(e.to_string()))?;
+    health::install(&env);
 
     let url = req.url()?;
     let target = format!(
