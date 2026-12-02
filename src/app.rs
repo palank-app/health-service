@@ -124,6 +124,7 @@ async fn status(_cx: &Cx) -> Result {
                 <title>(&title)</title>
                 <meta name="description" content="L'état des services, sondés toutes les cinq minutes.">
                 <link rel="stylesheet" href="/_static/site.css">
+                <link rel="icon" href="https://r2.palank.fr/public/brand/favicon.svg">
             </head>
             <body>
                 <main>
