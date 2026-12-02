@@ -4,7 +4,7 @@ account_id = "a2a3cd99709f9962a86d9a5de91dee0b"
 compatibility_date = "2026-08-01"
 
 [build]
-command = "worker-build --release"
+command = "sh scripts/build.sh"
 
 # What the probes produced. Create it once with
 # `wrangler d1 create health-service`, then paste the id here.

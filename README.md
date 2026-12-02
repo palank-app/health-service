@@ -40,10 +40,29 @@ Nothing is probed until a sweep fires; `/__scheduled` fires one.
 
 ## Deploying
 
+Cloudflare Workers Builds deploys each push on `main`. The settings are in
+the Cloudflare dashboard, under the Worker, Settings > Builds:
+
+| Setting        | Value                 |
+| -------------- | --------------------- |
+| Build command  | `sh scripts/build.sh` |
+| Deploy command | `npx wrangler deploy` |
+| Other branches | Builds off.           |
+
+The build image has no Rust. `scripts/build.sh` installs the toolchain of
+`rust-toolchain.toml` and `worker-build`, then builds the Worker.
+
+A deploy does not apply the migrations. Apply a pending one before the push:
+
+```sh
+wrangler d1 execute CONFIG --remote --file migrations/config/<file>.sql
+```
+
+The first setup of an account:
+
 ```sh
 wrangler d1 create health-service     # paste the id into wrangler.toml
 wrangler d1 execute DB --remote --file migrations/001_schema.sql
-wrangler deploy
 ```
 
 Point `CONFIG` at the configuration database in `wrangler.toml` and set

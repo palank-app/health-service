@@ -1,0 +1,4 @@
+# Workers Builds has no Rust: scripts/build.sh installs this toolchain there.
+[toolchain]
+channel = "1.100.0"
+targets = ["wasm32-unknown-unknown"]
