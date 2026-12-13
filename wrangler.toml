@@ -3,6 +3,9 @@ main = "build/worker/shim.mjs"
 account_id = "a2a3cd99709f9962a86d9a5de91dee0b"
 compatibility_date = "2026-08-01"
 
+# A deploy detaches a custom domain that this list does not name.
+routes = [{ pattern = "status.palank.com", custom_domain = true }]
+
 [build]
 command = "sh scripts/build.sh"
 
