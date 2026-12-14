@@ -7,8 +7,9 @@
 > translate it. There are two exceptions, and only two.
 >
 > - **Copy a user reads stays French.** The product speaks French to its
->   users. Labels, buttons, toasts, page text, e-mail bodies and messages
->   returned to a client are French. Never translate them.
+>   users. Labels, buttons, toasts, page text and e-mail bodies are French.
+>   Never translate them. An API message is English. The frontend
+>   translates it to French.
 > - **French legal and administrative terms with no clean English
 >   equivalent** stay French: `mandat`, `dirigeants`, `bâti`, `non bâti`,
 >   `siège`, `personne morale`, `représentant`, `procédures collectives`,
